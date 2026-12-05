@@ -1,9 +1,11 @@
 package com.bikego.web;
 
+import com.bikego.config.BikeGoProperties;
 import com.bikego.repository.EstacionRepository;
 import com.bikego.service.DisponibilidadService;
 import com.bikego.web.dto.BicicletaDto;
 import com.bikego.web.dto.BusquedaDto;
+import com.bikego.web.dto.ConfigDto;
 import com.bikego.web.dto.EstacionDto;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,10 +22,20 @@ public class BicicletaController {
 
     private final DisponibilidadService disponibilidad;
     private final EstacionRepository estaciones;
+    private final BikeGoProperties props;
 
-    public BicicletaController(DisponibilidadService disponibilidad, EstacionRepository estaciones) {
+    public BicicletaController(DisponibilidadService disponibilidad, EstacionRepository estaciones, BikeGoProperties props) {
         this.disponibilidad = disponibilidad;
         this.estaciones = estaciones;
+        this.props = props;
+    }
+
+    /** Parámetros de solo lectura (tarifas, radios, batería mínima, intentos de desbloqueo) para la interfaz. */
+    @GetMapping("/config")
+    public ConfigDto config() {
+        return new ConfigDto(props.getRadioInicialMetros(), props.getRadioMaximoMetros(), props.getBateriaMinima(),
+                props.getTarifaBase(), props.getTarifaMinuto(), props.getRecargoLargo(), props.getBloqueoPagoMinutos(),
+                props.getIotTimeoutMs(), 1 + props.getIotReintentos());
     }
 
     /** SWR-01.1: estaciones para elegir un punto de busqueda cuando se niega el permiso de ubicacion. */

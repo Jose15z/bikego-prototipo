@@ -18,15 +18,15 @@ export default function IncidenteForm({ bicicletaId, onEnviado }: { bicicletaId:
     finally { setOcupado(false) }
   }
   return <section className="reporte">
-    <button className="enlace" onClick={() => setAbierto(!abierto)} aria-expanded={abierto}>{abierto ? 'Cancelar reporte' : '¿Algo no está bien? Reportar incidente'}</button>
+    <button className="btn btn-secundario btn-sm" onClick={() => setAbierto(!abierto)} aria-expanded={abierto}>{abierto ? 'Cancelar reporte' : '¿Algo no está bien? Reportar incidente'}</button>
     {abierto && <form noValidate className="formulario" onSubmit={enviar}>
-      <h2>Reportar incidente · {bicicletaId}</h2>
+      <h3>Reportar incidente · {bicicletaId}</h3>
       <label>Tipo de incidente<select value={tipo} onChange={e => setTipo(e.target.value)}>{['Daño grave', 'Candado bloqueado', 'Batería', 'Accidente', 'Otro'].map(t => <option key={t}>{t}</option>)}</select></label>
       <label>Cuéntanos qué pasó<textarea className="resize-none" onInput={e=>{e.currentTarget.style.height='auto';e.currentTarget.style.height=e.currentTarget.scrollHeight+'px'}} value={descripcion} onChange={e => setDescripcion(e.target.value)} minLength={10} maxLength={2000} required /></label>
-      <p className="sub">Adjuntaremos tu ubicación GPS para que el equipo pueda ayudarte.</p>
-      <button className="primario" disabled={ocupado}>{ocupado ? 'Enviando…' : 'Enviar reporte'}</button>
+      <p className="nota">Adjuntaremos tu ubicación GPS para que el equipo pueda ayudarte.</p>
+      <button className="btn btn-oscuro" disabled={ocupado}>{ocupado ? 'Enviando…' : 'Enviar reporte'}</button>
     </form>}
-    {mensaje && <p id="incidente-mensaje" className="tarjeta" role="status">{mensaje}</p>}
+    {mensaje && <p id="incidente-mensaje" className="mensaje-estado" role="status">{mensaje}</p>}
   </section>
 }
 export function posicionGPS(): Promise<GeolocationPosition> {

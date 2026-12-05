@@ -1,15 +1,65 @@
-export type NombreIcono = 'mapa' | 'historial' | 'cuenta' | 'flota' | 'rayo' | 'flecha' | 'ubicacion' | 'bicicleta' | 'check'
-const trazos: Record<NombreIcono, string[]> = {
-  mapa: ['m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z','M9 3v15M15 6v15'],
-  historial: ['M3 11a9 9 0 1 1 2.6 7','M3 4v7h7','M12 7v5l3 2'],
-  cuenta: ['M20 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2','M16 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
-  flota: ['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],
-  rayo: ['m13 2-9 12h7l-1 8 10-13h-7l1-7Z'],
-  flecha: ['M4 12h16m-6-6 6 6-6 6'],
-  ubicacion: ['M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z','M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0'],
-  bicicleta: ['M9 9h6l4 10M9 9l-4 10h8L9 6H6M15 5h3','M8 18a4 4 0 1 1-8 0 4 4 0 0 1 8 0M24 18a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
-  check: ['m5 12 4 4L19 6'],
-}
-export default function Icono({ nombre, className = '' }: { nombre: NombreIcono; className?: string }) {
-  return <svg className={`icono ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{trazos[nombre].map((d, i) => <path d={d} key={i} />)}</svg>
+/** Iconografía de línea única (24 px, trazo 1.75), en la línea de Lucide, sin dependencias externas. */
+const trazos = {
+  mapa: ['m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z', 'M9 3v15M15 6v15'],
+  historial: ['M3 12a9 9 0 1 0 2.64-6.36L3 8', 'M3 3v5h5', 'M12 7v5l3 2'],
+  cuenta: ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
+  flota: ['M4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5ZM14 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5ZM4 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4ZM14 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4Z'],
+  rayo: ['M13 2 4 14h7l-1 8 9-12h-7l1-8Z'],
+  flecha: ['M5 12h14', 'm13 6 6 6-6 6'],
+  ubicacion: ['M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z', 'M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0'],
+  bicicleta: ['M9 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M22 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0', 'M5.5 17.5 9 9h6l3.5 8.5M9 9l3.5 8.5M12.5 17.5 15 9M14 5.5h2.5l-1.5 3.5'],
+  check: ['m5 12 4.5 4.5L19 7'],
+  buscar: ['M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0', 'm20.5 20.5-4.6-4.6'],
+  localizar: ['M3 11 21 3l-8 18-2-8-8-2Z'],
+  refrescar: ['M21 12a9 9 0 1 1-2.64-6.36L21 8', 'M21 3v5h-5'],
+  mas: ['M12 5v14M5 12h14'],
+  menos: ['M5 12h14'],
+  cerrar: ['M18 6 6 18M6 6l12 12'],
+  izquierda: ['m15 18-6-6 6-6'],
+  derecha: ['m9 18 6-6-6-6'],
+  arriba: ['m18 15-6-6-6 6'],
+  qr: ['M4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5ZM14 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5ZM4 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4Z', 'M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3'],
+  linterna: ['M7 2h10v4l-2 4v11a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V10L7 6V2Z', 'M7 6h10', 'M12 13v3'],
+  teclado: ['M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Z', 'M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 15h6'],
+  imagen: ['M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Z', 'm21 15-5-5L5 21', 'M10 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0'],
+  candado: ['M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7Z', 'M8 11V7a4 4 0 1 1 8 0v4'],
+  abierto: ['M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7Z', 'M8 11V7a4 4 0 0 1 7.75-1.4'],
+  escudo: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z', 'm9 12 2 2 4-4'],
+  tarjeta: ['M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Z', 'M2 10h20', 'M6 15h4'],
+  alerta: ['M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z', 'M12 9v4', 'M12 17h.01'],
+  info: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'M12 16v-4', 'M12 8h.01'],
+  llave: ['M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z'],
+  filtro: ['M3 5h18l-7 8v6l-4 2v-8L3 5Z'],
+  reloj: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'M12 7v5l3 2'],
+  recibo: ['M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2V2Z', 'M9 7h6M9 11h6M9 15h4'],
+  campana: ['M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9', 'M10.3 21a1.94 1.94 0 0 0 3.4 0'],
+  salir: ['M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4', 'm16 17 5-5-5-5', 'M21 12H9'],
+  ruta: ['M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15', 'M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0', 'M21 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0'],
+  bateria: ['M3 8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z', 'M22 11v2', 'M7 10v4M11 10v4'],
+  estacion: ['M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z', 'M10 17V7h3a3 3 0 0 1 0 6h-3'],
+  panel: ['M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Z', 'M15 3v18'],
+  grafico: ['M3 3v18h18', 'M7 16v-4M12 16V8M17 16v-7'],
+  lista: ['M8 6h13M8 12h13M8 18h13', 'M3 6h.01M3 12h.01M3 18h.01'],
+  descargar: ['M12 3v12', 'm7 10 5 5 5-5', 'M5 21h14'],
+  externo: ['M7 17 17 7', 'M8 7h9v9'],
+  sinConexion: ['m2 2 20 20', 'M8.5 16.5a5 5 0 0 1 7 0', 'M2 8.82a15 15 0 0 1 4.17-2.65', 'M10.66 5c4.01-.36 8.14.9 11.34 3.76', 'M16.85 11.25a10 10 0 0 1 2.22 1.68', 'M5 13a10 10 0 0 1 5.24-2.76', 'M12 20h.01'],
+  camara: ['M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z', 'M15 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0'],
+  sinCamara: ['m2 2 20 20', 'M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16', 'M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5', 'M14.12 15.12a3 3 0 1 1-4.24-4.24'],
+  ok: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'm8.5 12 2.5 2.5 4.5-5'],
+  error: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'm15 9-6 6M9 9l6 6'],
+  velocidad: ['m12 14 4-4', 'M3.34 19a10 10 0 1 1 17.32 0'],
+  moneda: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5', 'M12 6v2M12 16v2'],
+  imprimir: ['M6 9V2h12v7', 'M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2', 'M6 14h12v8H6z'],
+} as const
+
+export type NombreIcono = keyof typeof trazos
+
+export default function Icono({ nombre, className = '', tam }: { nombre: NombreIcono; className?: string; tam?: number }) {
+  return (
+    <svg className={`icono ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"
+      style={tam ? { width: tam, height: tam } : undefined}>
+      {trazos[nombre].map((d, i) => <path d={d} key={i} />)}
+    </svg>
+  )
 }
