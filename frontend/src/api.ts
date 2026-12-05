@@ -1,4 +1,4 @@
-import type { Mensaje, Recibo, Zona, Evento, Reporte, Rechazo, AuthResponse, Busqueda, Bicicleta, ErrorApi, Estacion, RegistroPayload, RegistroResponse, Usuario, Viaje } from './types'
+import type { Config, BiciFlota, Mensaje, Recibo, Zona, Evento, Reporte, Rechazo, AuthResponse, Busqueda, Bicicleta, ErrorApi, Estacion, RegistroPayload, RegistroResponse, Usuario, Viaje } from './types'
 
 const TOKEN_KEY = 'bikego.session'
 export const sesion = {
@@ -59,7 +59,8 @@ export const api = {
   rechazos: () => request<Rechazo[]>('/api/usuarios/me/rechazos'),
   eventos: () => request<Evento[]>('/api/eventos'),
   reportar: (r: Reporte) => request<Evento>('/api/incidentes', { method: 'POST', body: JSON.stringify(r) }),
-  flota: () => request<Bicicleta[]>('/api/flota'),
+  flota: () => request<BiciFlota[]>('/api/flota'),
+  config: () => request<Config>('/api/config'),
   mantenimiento: (r: Reporte) => request<Evento>('/api/mantenimientos', { method: 'POST', body: JSON.stringify(r) }),
   cerrarMantenimiento: (id: number, bateria: number) => request<Evento>(`/api/mantenimientos/${id}/cerrar`, { method: 'POST', body: JSON.stringify({ bateria }) }),
   revisar: (id: number, accion: string) => request<Recibo>(`/api/incidentes/${id}/revision`, { method: 'POST', body: JSON.stringify({ accion }) }),

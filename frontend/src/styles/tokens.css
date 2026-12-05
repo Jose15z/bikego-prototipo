@@ -1,0 +1,94 @@
+/* BikeGo · tokens de diseño. Fuente única de color, tipografía, radios, sombras y movimiento. */
+:root {
+  /* Paleta base */
+  --tinta-950: #0b110e;
+  --tinta-900: #121a16;
+  --tinta-800: #1b2520;
+  --tinta-700: #29352f;
+  --bosque-900: #0d281e;
+  --bosque-800: #12382a;
+  --bosque-700: #1b4d3a;
+  --bosque-600: #246247;
+  --bosque-500: #2f7a58;
+  --lima-500: #b2e31c;
+  --lima-400: #c6f432;
+  --lima-300: #dbfa7c;
+  --lima-100: #f1fccb;
+  --menta-200: #cfebdb;
+  --menta-100: #e7f5ec;
+  --menta-50: #f2faf5;
+  --hueso: #f6f6f1;
+  --gris-50: #f0f1eb;
+  --gris-100: #e6e8e1;
+  --gris-200: #d7dad1;
+  --gris-300: #bcc2b8;
+  --gris-500: #78817a;
+  --gris-600: #5a635d;
+  --gris-700: #3f4741;
+  --naranja-600: #a9580f;
+  --naranja-500: #e08a2e;
+  --naranja-100: #fcefdf;
+  --rojo-600: #b3361f;
+  --rojo-500: #d2492f;
+  --rojo-100: #fbe6e0;
+  --pizarra-600: #4d5a70;
+  --pizarra-500: #5d6b82;
+  --pizarra-100: #e8ecf2;
+
+  /* Semántica */
+  --fondo: var(--hueso);
+  --superficie: #ffffff;
+  --superficie-2: var(--gris-50);
+  --borde: var(--gris-100);
+  --borde-fuerte: var(--gris-200);
+  --texto: var(--tinta-900);
+  --texto-2: var(--gris-600);
+  --texto-3: var(--gris-500);
+  --marca: var(--bosque-700);
+  --acento: var(--lima-400);
+  --ok: var(--bosque-600);
+  --ok-fondo: var(--menta-100);
+  --aviso: var(--naranja-600);
+  --aviso-fondo: var(--naranja-100);
+  --error: var(--rojo-600);
+  --error-fondo: var(--rojo-100);
+  --uso: var(--pizarra-600);
+  --uso-fondo: var(--pizarra-100);
+  --foco: 0 0 0 3px var(--superficie), 0 0 0 5px var(--bosque-500);
+
+  /* Tipografía */
+  --fuente: 'Manrope Variable', Manrope, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-md: 15px;
+  --t-lg: 18px;
+  --t-xl: 22px;
+  --t-2xl: 28px;
+  --t-3xl: 36px;
+  --t-display: clamp(44px, 6vw, 64px);
+
+  /* Forma y profundidad */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+  --e-1: 0 1px 2px rgb(14 26 20 / 6%), 0 1px 1px rgb(14 26 20 / 4%);
+  --e-2: 0 6px 16px -6px rgb(14 26 20 / 14%), 0 2px 4px rgb(14 26 20 / 5%);
+  --e-3: 0 22px 44px -14px rgb(14 26 20 / 28%), 0 6px 12px rgb(14 26 20 / 6%);
+  --e-lima: 0 10px 26px -10px rgb(140 190 10 / 70%);
+
+  /* Movimiento: transformaciones y opacidad, breves y sin rebotes */
+  --dur-rapida: 140ms;
+  --dur-media: 240ms;
+  --dur-lenta: 420ms;
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --curva-hoja: cubic-bezier(.32, .72, 0, 1);
+
+  /* Estructura */
+  --barra-ancho: 260px;
+  --nav-alto: 68px;
+  --seguro-abajo: env(safe-area-inset-bottom, 0px);
+  --seguro-arriba: env(safe-area-inset-top, 0px);
+}

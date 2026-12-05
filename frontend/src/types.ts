@@ -88,3 +88,13 @@ export interface Reporte { bicicletaId: string; tipo: string; descripcion: strin
 export interface Rechazo { id: number; motivo: string; fecha: string }
 
 export interface Mensaje { id: number; destinatario: string; canal: string; asunto: string; contenido: string; fecha: string }
+
+/** Parámetros públicos expuestos por GET /api/config. */
+export interface Config {
+  radioInicialMetros: number; radioMaximoMetros: number; bateriaMinima: number
+  tarifaBase: number; tarifaMinuto: number; recargoLargo: number; bloqueoPagoMinutos: number
+  iotTimeoutMs: number; intentosDesbloqueo: number
+}
+
+/** Registro de GET /api/flota (personal): incluye bicicletas no alquilables. */
+export interface BiciFlota { id: string; estado: string; bateria: number; estacion: string; latitud: number; longitud: number }

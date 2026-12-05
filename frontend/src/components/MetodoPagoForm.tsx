@@ -39,7 +39,7 @@ export default function MetodoPagoForm({ onGuardado }: Props) {
       <h3>Actualizar método de pago</h3>
       <label htmlFor="numero">Número de tarjeta</label>
       <input id="numero" type={mostrar?'text':'password'} autoComplete="cc-number" inputMode="numeric" maxLength={32} placeholder="4111 1111 1111 1111" value={numero}
-             onChange={(e) => setNumero(e.target.value)} required /><button type="button" className="enlace" aria-pressed={mostrar} onClick={()=>setMostrar(!mostrar)}>{mostrar?'Ocultar número de tarjeta':'Mostrar número de tarjeta'}</button>
+             onChange={(e) => setNumero(e.target.value)} required /><button type="button" className="enlace enlace-sm" aria-pressed={mostrar} onClick={()=>setMostrar(!mostrar)}>{mostrar?'Ocultar número de tarjeta':'Mostrar número de tarjeta'}</button>
       <div className="dos-columnas">
         <div>
           <label htmlFor="vence">Vence (MM/AA)</label>
@@ -50,9 +50,9 @@ export default function MetodoPagoForm({ onGuardado }: Props) {
           <input id="titular" autoComplete="cc-name" maxLength={100} value={titular} onChange={(e) => setTitular(e.target.value)} required />
         </div>
       </div>
-      <p className="sub">Pagos simulados: no se realizan cargos bancarios. Usa 4111 1111 1111 1111 con una fecha futura. Se guardan un token y los últimos 4 dígitos; nunca el número completo.</p>
-      {error && <p id="pago-error" className="alerta-texto" role="alert">{error}</p>}
-      <button className="primario" disabled={guardando}>{guardando ? 'Guardando…' : 'Guardar tarjeta'}</button>
+      <p className="nota">Pagos simulados: no se realizan cargos bancarios. Usa 4111 1111 1111 1111 con una fecha futura. Se guardan un token y los últimos 4 dígitos; nunca el número completo.</p>
+      {error && <p id="pago-error" className="error-texto" role="alert">{error}</p>}
+      <button className="btn btn-oscuro" disabled={guardando}>{guardando ? 'Guardando…' : 'Guardar tarjeta'}</button>
     </form>
   )
 }

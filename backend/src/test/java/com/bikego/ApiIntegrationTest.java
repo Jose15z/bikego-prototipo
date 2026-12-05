@@ -39,6 +39,17 @@ class ApiIntegrationTest {
     }
 
     @Test
+    @DisplayName("GET /api/config expone tarifas y límites sin autenticación")
+    void config() throws Exception {
+        mvc.perform(get("/api/config"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.bateriaMinima").value(20))
+                .andExpect(jsonPath("$.radioMaximoMetros").value(5000))
+                .andExpect(jsonPath("$.tarifaBase").value(1500))
+                .andExpect(jsonPath("$.intentosDesbloqueo").value(3));
+    }
+
+    @Test
     @DisplayName("GET /api/estaciones sirve el selector manual cuando no hay GPS (SWR-01.1)")
     void estaciones() throws Exception {
         mvc.perform(get("/api/estaciones"))
