@@ -1,0 +1,16 @@
+# Blueprint de Render para el API de BikeGo (Spring Boot en Docker).
+# El frontend se publica en Vercel y redirige /api a este servicio.
+services:
+  - type: web
+    name: bikego-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/config
+    autoDeploy: true
+    envVars:
+      # Sin proveedor de correo: el código de verificación se muestra en pantalla.
+      - key: BIKEGO_MOSTRAR_CODIGO
+        value: "true"
