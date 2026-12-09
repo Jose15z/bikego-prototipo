@@ -22,6 +22,8 @@ async function login(page, base, correo, password = 'BikeGo123!') {
 /** Elige la estación de partida: selector nativo en escritorio, buscador en móvil. */
 async function elegirEstacion(page, id) {
   const selector = page.getByLabel('Estación', { exact: true });
+  // Espera a que aparezca el selector de escritorio o el buscador móvil antes de decidir.
+  await page.locator('select#estacion, .buscador').first().waitFor({ state: 'visible', timeout: 30000 });
   if (await selector.isVisible().catch(() => false)) return selector.selectOption(id);
   const estaciones = await (await page.request.get(new URL('/api/estaciones', page.url()).href)).json();
   const estacion = estaciones.find((e) => e.id === id);
